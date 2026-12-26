@@ -465,6 +465,8 @@ return NextResponse.json({
 
 ---
 
+xiaoO 工具事件按 `outcome`、`result`、`tool_result` 的顺序选取首个非空结果。工具输出和错误判断使用同一份结果。例如，只有 `tool_result` 且其中的 `status` 为 `failed` 时，采集器保留工具输出并将 `tool.status` 记为 `error`。事件顶层的 `error` 仍然生效。
+
 ## 八、Qwen Code 原生 OTLP 已实现链路
 
 Qwen Code 通过自身 Telemetry 配置把 traces 与 logs 直接发送到 `/api/ingest/otel/v1/traces` 和 `/api/ingest/otel/v1/logs`。普通 setup 与 auto setup 的 Bash/PowerShell 安装脚本均只追加 `qwencode` 选项，不调整既有框架顺序；安装器在 `~/.qwen/.env` 中管理 Qwen Code 的 OTLP 环境变量，卸载时只移除 Agent Insight 管理的字段，不修改其他采集器配置。
